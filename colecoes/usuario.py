@@ -52,7 +52,7 @@ def create_usuario():
     colecao = colecao_usuario.insert_one(documento)
     print("Documento inserido com ID ", colecao.inserted_id)
 
-def read_usuario(nome=""): # lista todos os usuários ao ativar a função 
+def read_usuario(nome): # lista todos os usuários ao ativar a função 
     print("Usuários existentes: ")
 
     if not nome:
