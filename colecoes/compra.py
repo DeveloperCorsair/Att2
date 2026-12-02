@@ -1,80 +1,81 @@
-import pymongo
-from pymongo.mongo_client import MongoClient
-from pymongo.server_api import ServerApi
+from bson import ObjectId
 from config.database import db
 
 colecao_compra = db["compra"]
 
-# PRODUTO
-def create_compra():
-    nome = input("Nome do produto: ")
-    valor_unitario = int(input("Qual o valor do produto: "))
-    descricao = input("Dê uma descrição: ")
-    marca = input("Qual a marca: ")
-    instrucoes_de_uso = input("Tem instruções? Quais: ")
-    categoria = input("Categoria: ")
-    estoque = int(input("Estoque: "))
-    ativo = bool()
-    mydoc = {"nome": nome,
-             "valor_unitario": valor_unitario,
-             "descricao": descricao,
-             "marca": marca,
-             "instrucoes_de_uso": instrucoes_de_uso,
-             "categoria": categoria,
-             "estoque": estoque,
-             "ativo": ativo
-            }
-    x = colecao_compra.insert_one(mydoc)
-    print("Documento inserido com ID ",x.inserted_id)
-
+# CRUD COMPRA
 def delete_compra(id):
-    myquery = {" Qual o id do produto?\n": id}
-    mydoc = colecao_compra.delete_one(myquery)
-    print("Produto deletado ",mydoc)
+    myquery = {"_id": ObjectId(id)}
 
-def read_compra(nome):
-    print("Aqui estão os produtos existentes: ")
-    if nome:
-        mydoc = colecao_compra.find().sort("nome")
-        for x in mydoc:
-            print(x["nome"])
+    documento = colecao_compra.delete_one(myquery)
+
+    if documento.delete_count > 0:
+        print('Compra deletada com sucesso!')
     else:
-        myquery = {"nome": nome}
-        mydoc = colecao_compra.find(myquery)
-        for x in mydoc:
-            print(x)
+        print('Não foi possível deletar a compra.')
 
-def update_compra(nome):
-    myquery = {"nome": nome}
-    mydoc = colecao_compra.find_one(myquery)
-    print("Informações do produto: ",mydoc)
-    nome = input("Mudar Nome:")
-    if len(nome):
-        mydoc["nome"] = nome
+def create_compra ():
+    valor = float("Qual o valor da compra? ")
+    data_compra = input("Qual a data da compra? ")
+    data_entrega = input("Qual o data da entrega? ")
+    frete = float("Qual o valor do frete da compra? ")
+    usuario_id = input("ID do usuário: ")
+    produto_id = input("ID do produto: ")
+    documento = {
+        "valor": valor,
+        "data_compra": data_compra,
+        'data_entrega': data_entrega,
+        "frete": frete,
+        "usuario_id": ObjectId(usuario_id),
+        "produto_id": ObjectId(produto_id)
+    }
 
-    """ valor_unitario = input("Mudar Valor Unitário:")
-    if len(valor_unitario):
-        mydoc["valor_unitario"] = valor_unitario
+    colecao = colecao_compra.insert_one(documento)
 
-    descricao = input("Mudar a descricao do produto:")
-    if len(descricao):
-        mydoc["descricao"] = descricao
+    print("Sua compra foi cadastrada com sucesso!", colecao.inserted_id)
 
-    marca = input("Mudar a marca do produto:")
-    if len(marca):
-        mydoc["marca"] = marca
+def read_compra(usuario_id):
+    print('Aqui estão todas as compras do seu usuário: ')
 
-    instrucao = input("Mudar a instrucao de uso do produto:")
-    if len(instrucao):
-        mydoc["instrucao"] = instrucao
+    if not usuario_id:
+        documento = colecao_compra.find()
+    else:
+        myquery = {"usuario_id": ObjectId(usuario_id)}
+        documento = colecao_compra.find(myquery)
 
-    categoria = input("Mudar a categoria do produto:")
-    if len(categoria):
-        mydoc["categoria"] = categoria
+    for compra in documento:
+        print(compra)
 
-    estoque = input("Mudar o volume de estoque do produto:")
-    if len(estoque):
-        mydoc["estoque"] = estoque """
+def update_compra(id):
+    documento =  colecao_compra.find_one({"_id": ObjectId(id)})
 
-    newvalues = { "$set": mydoc }
-    colecao_compra.update_one(myquery, newvalues)
+    if documento is None:
+        print('Não foi possível encontrar nenhuma compra.')
+        return
+
+    novos_dados = {}
+
+    valor = input('Mudar o valor: ')
+    if valor:
+        novos_dados = ['valor']
+
+    data_compra = input('Mudar data da compra: ')
+    if data_compra:
+        novos_dados = ['data_compra']
+
+    data_entrega = input('Mudar data de entrega: ')
+    if data_entrega:
+        novos_dados = ['data_entrega']
+
+    frete = input('Mudar frete: ')
+    if frete:
+        novos_dados = ['frete']
+
+    if novos_dados:
+        colecao_compra.update_one(
+            {"_id": ObjectId(id)},
+            {"$set": novos_dados}
+        )
+        print('Dados da compra atualizado com sucesso!')
+    else:
+        print('Não foi possível atualizar os dados da compra.')

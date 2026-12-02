@@ -1,4 +1,3 @@
-import pymongo
 from bson import ObjectId
 from config.database import db
 
@@ -64,9 +63,9 @@ def update_produto(id):
 
     valor_unitario = input("Mudar valor unitário:")
     if valor_unitario:
-        novos_dados["valor_unitario"] = valor_unitario
+        novos_dados["valor_unitario"] = float(valor_unitario)
 
-    descricao = input("Mudar descricao:")
+    descricao = input("Mudar descrição:")
     if descricao:
         novos_dados["descricao"] = descricao
 
@@ -84,12 +83,12 @@ def update_produto(id):
 
     estoque = input("Mudar estoque:")
     if estoque:
-        novos_dados["estoque"] = estoque
+        novos_dados["estoque"] = int(estoque)
 
     if novos_dados:
         colecao_produto.update_one(
-            {"id": documento["_id"]},
-            {"$set": documento}
+            {"_id": ObjectId(id)},
+            {"$set": novos_dados}
         )
         print("Dados do produto atualizados com sucesso!")
     else:

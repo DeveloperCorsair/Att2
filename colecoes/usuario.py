@@ -1,13 +1,12 @@
-import pymongo
+from bson import ObjectId
 from config.database import db
 
 colecao_usuario = db["usuario"]
 
 # CRUD de USUÁRIO
-def delete_usuario(nome, sobrenome):
+def delete_usuario(id):
     myquery = {
-        "nome": nome, 
-        "sobrenome":sobrenome
+        "_id": ObjectId(id)
         }
     
     documento = colecao_usuario.delete_one(myquery) # retorna um resultado com a quant. de documentos excluídos
@@ -23,7 +22,7 @@ def create_usuario():
     sobrenome = input("Sobrenome: ")
     cpf = input("CPF: ")
     favoritos = []
-    key = 1
+    key = input("Deseja cadastrar um novo endereço? (S/N)").upper()
     end = []
     while (key != 'N'):
         rua = input("Rua: ")
@@ -48,7 +47,7 @@ def create_usuario():
             "cpf": cpf, 
             "end": end,
             "favoritos": favoritos
-             }
+            }
     colecao = colecao_usuario.insert_one(documento)
     print("Documento inserido com ID ", colecao.inserted_id)
 
@@ -94,7 +93,7 @@ def update_usuario(nome):
 
     if novos_dados:
         colecao_usuario.update_one( 
-        {"_id": documento["_id"]}, # O _id do mongo é imutavél, então aqui estamos permitindo que o usuário
+        {"_id": ObjectId(id)},       # O _id do mongo é imutavél, então aqui estamos permitindo que o usuário
         {"$set": novos_dados}        # altere apenas as informações dele mesmo (documento)
         )
         print("Dados alterados com sucesso!")
