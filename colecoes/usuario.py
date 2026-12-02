@@ -52,40 +52,51 @@ def create_usuario():
     colecao = colecao_usuario.insert_one(documento)
     print("Documento inserido com ID ", colecao.inserted_id)
 
-def read_usuario(nome):
+def read_usuario(nome=""): # lista todos os usuários ao ativar a função 
     print("Usuários existentes: ")
-    if not len(nome):
+
+    if not nome:
         documento = colecao_usuario.find().sort("nome")
         for colecao in documento:
-            print(colecao["nome"],colecao["cpf"])
+            print(colecao["nome"], colecao["cpf"])
     else:
         myquery = {"nome": nome}
         documento = colecao_usuario.find(myquery)
-        for colecao in documento:
-            print(colecao)
+        
+        for usuario in documento:
+            print(usuario)
 
 def update_usuario(nome):
     # Procura o nome do usuário dentro da coleção
     myquery = {"nome": nome}
     documento = colecao_usuario.find_one(myquery)
 
-    print("Dados do usuário: ",documento)
+    if documento is None:
+        print("Usuário não encontrado")
+        return
+    
+    print("Dados do usuário: ", documento)
 
-    # 
+    novos_dados = {}
+
     # Altera os dados do usuário
     nome = input("Mudar Nome:")
-    if len(nome):
-        documento["nome"] = nome
+    if nome:
+        novos_dados["nome"] = nome
 
     sobrenome = input("Mudar Sobrenome:")
     if len(sobrenome):
-        documento["sobrenome"] = sobrenome
+        novos_dados["sobrenome"] = sobrenome
 
     cpf = input("Mudar CPF:")
     if len(cpf):
-        documento["cpf"] = cpf
+        novos_dados["cpf"] = cpf
 
-    newvalues = { "$set": documento }
-    colecao_usuario.update_one(myquery, newvalues)
-
-print("Até a próxima!")
+    if novos_dados:
+        colecao_usuario.update_one( 
+        {"_id": documento["_id"]}, # O _id do mongo é imutavél, então aqui estamos permitindo que o usuário
+        {"$set": novos_dados}        # altere apenas as informações dele mesmo (documento)
+        )
+        print("Dados alterados com sucesso!")
+    else:
+        print("Nenhuma alteração foi realizada.")
