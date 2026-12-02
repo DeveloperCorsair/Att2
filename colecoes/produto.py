@@ -49,18 +49,42 @@ def read_produto(nome):
     for produto in documento:
         print(produto)
 
-def update_produto(nome):
-    myquery = {"nome": nome}
-    documento = colecao_produto.find_one(myquery)
+def update_produto(id):
+    documento = colecao_produto.find_one({"_id": ObjectId(id)})
 
-    print("Informações do produto: ",documento)
-
-    nome = input("Mudar Nome:")
-
-    if len(nome):
-        documento["nome"] = nome
+    if documento is None:
+        print("Produto não encontrado.")
+        return
 
     novos_dados = {}
+
+    nome = input("Mudar Nome:")
+    if nome:
+        novos_dados["nome"] = nome
+
+    valor_unitario = input("Mudar valor unitário:")
+    if valor_unitario:
+        novos_dados["valor_unitario"] = valor_unitario
+
+    descricao = input("Mudar descricao:")
+    if descricao:
+        novos_dados["descricao"] = descricao
+
+    marca = input("Mudar marca:")
+    if marca:
+        novos_dados["marca"] = marca
+
+    instrucoes_de_uso = input("Mudar Instruções de uso:")
+    if instrucoes_de_uso:
+        novos_dados["instrucoes_de_uso"] = instrucoes_de_uso
+
+    categoria = input("Mudar categoria:")
+    if categoria:
+        novos_dados["categoria"] = categoria
+
+    estoque = input("Mudar estoque:")
+    if estoque:
+        novos_dados["estoque"] = estoque
 
     if novos_dados:
         colecao_produto.update_one(
