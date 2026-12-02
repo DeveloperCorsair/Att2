@@ -7,8 +7,6 @@ colecao_produto = db["produto"]
 
 # PRODUTO
 def create_produto():
-    global db
-    mycol = db.produto
     nome = input("Nome do produto: ")
     valor_unitario = int(input("Qual o valor do produto: "))
     descricao = input("Dê uma descrição: ")
@@ -26,35 +24,29 @@ def create_produto():
              "estoque": estoque,
              "ativo": ativo
             }
-    x = mycol.insert_one(mydoc)
+    x = colecao_produto.insert_one(mydoc)
     print("Documento inserido com ID ",x.inserted_id)
 
 def delete_produto(id):
-    global db
-    mycol = db.produto
     myquery = {" Qual o id do produto?\n": id}
-    mydoc = mycol.delete_one(myquery)
+    mydoc = colecao_produto.delete_one(myquery)
     print("Produto deletado ",mydoc)
 
 def read_produto(nome):
-    global db
-    mycol = db.produto
     print("Aqui estão os produtos existentes: ")
     if nome:
-        mydoc = mycol.find().sort("nome")
+        mydoc = colecao_produto.find().sort("nome")
         for x in mydoc:
             print(x["nome"])
     else:
         myquery = {"nome": nome}
-        mydoc = mycol.find(myquery)
+        mydoc = colecao_produto.find(myquery)
         for x in mydoc:
             print(x)
 
 def update_produto(nome):
-    global db
-    mycol = db.produto
     myquery = {"nome": nome}
-    mydoc = mycol.find_one(myquery)
+    mydoc = colecao_produto.find_one(myquery)
     print("Informações do produto: ",mydoc)
     nome = input("Mudar Nome:")
     if len(nome):
@@ -85,4 +77,4 @@ def update_produto(nome):
         mydoc["estoque"] = estoque """
 
     newvalues = { "$set": mydoc }
-    mycol.update_one(myquery, newvalues)
+    colecao_produto.update_one(myquery, newvalues)

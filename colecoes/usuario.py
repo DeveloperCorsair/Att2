@@ -1,27 +1,29 @@
 import pymongo
-from pymongo.mongo_client import MongoClient
-from pymongo.server_api import ServerApi
 from config.database import db
 
 colecao_usuario = db["usuario"]
 
 # CRUD de USUÁRIO
 def delete_usuario(nome, sobrenome):
-    global db
-    colecao_usuario = db.usuario
-    myquery = {"nome": nome, "sobrenome":sobrenome}
-    documento = colecao_usuario.delete_one(myquery)
-    print("Deletado o usuário ",documento)
+    myquery = {
+        "nome": nome, 
+        "sobrenome":sobrenome
+        }
+    
+    documento = colecao_usuario.delete_one(myquery) # retorna um resultado com a quant. de documentos excluídos
+
+    if documento.deleted_count > 0:
+        print("Usuário deletado com sucesso!")
+    else:
+        print("Usuário não encontrado.")
 
 def create_usuario():
-    global db
-    colecao_usuario = db.usuario
     print("\nInserindo um novo usuário")
     nome = input("Nome: ")
     sobrenome = input("Sobrenome: ")
     cpf = input("CPF: ")
-    key = 1
     favoritos = []
+    key = 1
     end = []
     while (key != 'N'):
         rua = input("Rua: ")
@@ -42,16 +44,15 @@ def create_usuario():
         key = input("Deseja cadastrar um novo endereço (S/N)? ")
     documento = { 
             "nome": nome, 
-             "sobrenome": sobrenome, 
-             "cpf": cpf, 
-             "end": end 
+            "sobrenome": sobrenome, 
+            "cpf": cpf, 
+            "end": end,
+            "favoritos": favoritos
              }
     colecao = colecao_usuario.insert_one(documento)
-    print("Documento inserido com ID ",colecao.inserted_id)
+    print("Documento inserido com ID ", colecao.inserted_id)
 
 def read_usuario(nome):
-    global db
-    colecao_usuario = db.usuario
     print("Usuários existentes: ")
     if not len(nome):
         documento = colecao_usuario.find().sort("nome")
@@ -65,8 +66,6 @@ def read_usuario(nome):
 
 def update_usuario(nome):
     # Procura o nome do usuário dentro da coleção
-    global db
-    colecao_usuario = db.usuario
     myquery = {"nome": nome}
     documento = colecao_usuario.find_one(myquery)
 
