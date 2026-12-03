@@ -57,23 +57,23 @@ def update_produto(id):
 
     novos_dados = {}
 
-    nome = input("Mudar Nome:")
+    nome = input("Mudar Nome: ")
     if nome:
         novos_dados["nome"] = nome
 
-    valor_unitario = input("Mudar valor unitário:")
+    valor_unitario = input("Mudar valor unitário: ")
     if valor_unitario:
         novos_dados["valor_unitario"] = float(valor_unitario)
 
-    descricao = input("Mudar descrição:")
+    descricao = input("Mudar descrição: ")
     if descricao:
         novos_dados["descricao"] = descricao
 
-    marca = input("Mudar marca:")
+    marca = input("Mudar marca: ")
     if marca:
         novos_dados["marca"] = marca
 
-    instrucoes_de_uso = input("Mudar Instruções de uso:")
+    instrucoes_de_uso = input("Mudar Instruções de uso: ")
     if instrucoes_de_uso:
         novos_dados["instrucoes_de_uso"] = instrucoes_de_uso
 

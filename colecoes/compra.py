@@ -35,7 +35,7 @@ def create_compra ():
     print("Sua compra foi cadastrada com sucesso!", colecao.inserted_id)
 
 def read_compra(usuario_id):
-    print('Aqui estão todas as compras do seu usuário: ')
+    print('\n Aqui estão todas as compras do seu usuário: ')
 
     if not usuario_id:
         documento = colecao_compra.find()

@@ -9,7 +9,7 @@ from colecoes.produto import (
     create_produto,
     read_produto,
     update_produto,
-    delete_usuario
+    delete_produto
 )
 from colecoes.vendedor import (
     create_vendedor,
@@ -21,12 +21,12 @@ from colecoes.compra import (
     create_compra,
     read_compra,
     update_compra,
-    delete_vendedor
+    delete_compra
 )
 
 # Menu principal
 while True:
-    print("\n========== MENU PRINCIPAL ==========")
+    print("\n MENU PRINCIPAL ")
     print("1 - CRUD Usuário")
     print("2 - CRUD Vendedor")
     print("3 - CRUD Produto")
@@ -34,18 +34,19 @@ while True:
     print("5 - CRUD Favorito")
     print("S - Sair")
 
-    key = input("Digite a opção desejada?").upper()
+    key = input("Digite a opção desejada? \n").upper()
 
+    # USUÁRIO
     if (key == '1'):
         while True:
-            print("Menu do Usuário")
+            print("\n Menu do Usuário ")
             print("1 - Create Usuário")
             print("2 - Read Usuário")
             print("3 - Update Usuário")
             print("4 - Delete Usuário")
             print("V - Voltar")
 
-            sub = input("Digite a opção desejada?").upper()
+            sub = input("Digite a opção desejada? \n").upper()
 
             if (sub == '1'):
                 create_usuario()
@@ -55,82 +56,126 @@ while True:
                 read_usuario(nome)
             
             elif (sub == '3'):
-                nome = input("Nome do usuário que deseja atualizar? ")
-                update_usuario(nome)
+                id = input("ID do usuário que deseja atualizar: ")
+                update_usuario(id)
 
             elif (sub == '4'):
-                nome = input("Nome do usuário: ")
-                sobrenome = input("Sobrenome do usuário: ")
-                delete_usuario(nome, sobrenome)
+                id = input("ID do usuário que deseja deletar: ")
+                delete_usuario(id)
 
             elif (sub == 'V'):
                 break
 
             else:
                 print('Opção inválida')
-                
+
+    # VENDEDOR
     elif (key == '2'):
-        print("Menu do Vendedor")
-
-        if (key == '1'):
-            while True:
-                print("Menu do Usuário")
-                print("1 - Create Usuário")
-                print("2 - Read Usuário")
-                print("3 - Update Usuário")
-                print("4 - Delete Usuário")
-                print("V - Voltar")
-        
-                sub = input("Digite a opção desejada?").upper()
-        
-                if (sub == '1'):
-                    create_usuario()
-        
-                elif (sub == '2'):
-                    nome = input("Read usuário, deseja algum nome especifico? ")
-                    read_usuario(nome)
-        
-                elif (sub == '3'):
-                    nome = input("Nome do usuário que deseja atualizar? ")
-                    update_usuario(nome)
-        
-                elif (sub == '4'):
-                    nome = input("Nome do usuário: ")
-                    sobrenome = input("Sobrenome do usuário: ")
-                    delete_usuario(nome, sobrenome)
-        
-                elif (sub == 'V'):
-                    break
-        
-                else:
-                    print('Opção inválida')
-
-    elif (key == '3'):
-            print("Menu do Produto")
-            print("1-Create Produto")
-            print("2-Read Produto")
-            print("3-Update Produto")
-            print("4-Delete Produto")
-            sub = input("Digite a opção desejada? (V para voltar) ")
+        while True:
+            print("\n Menu do Vendedor ")
+            print("1 - Create Vendedor")
+            print("2 - Read Vendedor")
+            print("3 - Update Vendedor")
+            print("4 - Delete Vendedor")
+            print("V - Voltar")
+    
+            sub = input("Digite a opção desejada? \n").upper()
+    
             if (sub == '1'):
-                print("Create produto")
-                create_produto()
-                
+                create_vendedor()
+    
             elif (sub == '2'):
-                nome = input("Read Produto, deseja algum nome especifico? ")
-                read_produto(nome)
-            
+                nome = input("Read vendedor, deseja algum nome especifico? ")
+                read_vendedor(nome)
+    
             elif (sub == '3'):
-                nome = input("Update Produto, deseja algum nome especifico? ")
-                """ valor_unitario = input("Update Produto, deseja algum valor_unitario especifico? ")
-                descricao = input("Update Produto, deseja algum descricao especifico? ")
-                marca = input("Update Produto, deseja algum marca especifico? ")
-                instrucao = input("Update Produto, deseja algum instrucao especifico? ")
-                categoria = input("Update Produto, deseja algum categoria especifico? ")
-                estoque = input("Update Produto, deseja algum estoque especifico? ") """
-                update_produto(nome)
+                id = input("ID do vendedor que deseja atualizar: ")
+                update_vendedor(id)
     
             elif (sub == '4'):
-                print("delete produto")
-                nome = input("Nome a ser deletado: ")
-                delete_produto(id, nome)
+                id = input("ID do vendedor que deseja deletar: ")
+                delete_vendedor(id)
+    
+            elif (sub == 'V'):
+                break
+    
+            else:
+                print('Opção inválida')
+
+    # PRODUTO
+    elif (key == '3'):
+            while True:
+                print("\n Menu do Produto ")
+                print("1 - Create Produto")
+                print("2 - Read Produto")
+                print("3 - Update Produto")
+                print("4 - Delete Produto")
+                print("V - Voltar")
+
+                sub = input("Digite a opção desejada? \n").upper()
+                
+                if (sub == '1'):
+                    create_produto()
+                    
+                elif (sub == '2'):
+                    nome = input("Read produto, deseja algum nome especifico? ")
+                    read_produto(nome)
+                
+                elif (sub == '3'):
+                    id = input("ID do produto que deseja atualizar: ")
+                    update_produto(id)
+        
+                elif (sub == '4'):
+                    id = input("ID do produto que deseja deletar: ")
+                    delete_produto(id)
+
+                elif (sub == 'V'):
+                    break
+
+                else:
+                    print("Opção inválida")
+
+    # COMPRA
+    elif (key == '4'):
+            while True:
+                print("\n Menu do Compra ")
+                print("1 - Create Compra")
+                print("2 - Read Compra")
+                print("3 - Update Compra")
+                print("4 - Delete Compra")
+                print("V - Voltar")
+
+                sub = input("Digite a opção desejada? \n").upper()
+
+                if (sub == '1'):
+                    create_compra()
+                    
+                elif (sub == '2'):
+                    nome = input("Read compra, deseja algum nome especifico? ")
+                    read_compra(nome)
+                
+                elif (sub == '3'):
+                    id = input("ID do compra que deseja atualizar: ")
+                    update_compra(id)
+        
+                elif (sub == '4'):
+                    id = input("ID do compra que deseja deletar: ")
+                    delete_compra(id)
+
+                elif (sub == 'V'):
+                    break
+
+                else:
+                    print("Opção inválida")
+
+    # FAVORITOS
+    elif (key == 5):
+        print('\n olá ')
+
+    # SAINDO DA APLICAÇÃO
+    elif (key == 'S'):
+        print("\n Encerrando a aplicação ")
+        break
+
+    else:
+        print("\n Opção inválida")

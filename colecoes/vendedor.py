@@ -17,11 +17,11 @@ def delete_vendedor(id):
         print("Vendedor não encontrado.")
 
 def create_vendedor():
-    print("\nInserindo um novo vendedor")
+    print("\n Inserindo um novo vendedor.")
     nome = input("Nome: ")
     sobrenome = input("Sobrenome: ")
     cpf = input("CPF: ")
-    key = input("Deseja cadastrar um novo endereço? (S/N)").upper()
+    key = input("Deseja cadastrar um novo endereço? (S/N) \n").upper()
     end = []
     while (key != 'N'):
         rua = input("Rua: ")
@@ -39,7 +39,7 @@ def create_vendedor():
             "cep": cep
         }
         end.append(endereco) #estou inserindo na lista
-        key = input("Deseja cadastrar um novo endereço (S/N)? ")
+        key = input("Deseja cadastrar um novo endereço? (S/N) \n")
     documento = { 
             "nome": nome, 
             "sobrenome": sobrenome, 
@@ -69,7 +69,7 @@ def update_vendedor(id):
     documento = colecao_vendedor.find_one(myquery)
 
     if documento is None:
-        print("vendedor não encontrado")
+        print("Vendedor não encontrado.")
         return
     
     print("Dados do vendedor: ", documento)
@@ -77,15 +77,15 @@ def update_vendedor(id):
     novos_dados = {}
 
     # Altera os dados do vendedor
-    nome = input("Mudar Nome:")
+    nome = input("Mudar Nome: ")
     if nome:
         novos_dados["nome"] = nome
 
-    sobrenome = input("Mudar Sobrenome:")
+    sobrenome = input("Mudar Sobrenome: ")
     if len(sobrenome):
         novos_dados["sobrenome"] = sobrenome
 
-    cpf = input("Mudar CPF:")
+    cpf = input("Mudar CPF: ")
     if len(cpf):
         novos_dados["cpf"] = cpf
 
