@@ -49,13 +49,13 @@ projeto/
 1. Clone o repositório:
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/DeveloperCorsair/MongoDB_Python.git
 ```
 
 2. Acesse a pasta do projeto:
 
 ```bash
-cd nome-do-projeto
+cd MongoDB_Python
 ```
 
 3. Instale as dependências:
@@ -67,7 +67,7 @@ pip install pymongo python-dotenv
 4. Crie um arquivo `.env` na raiz do projeto e configure sua conexão com o MongoDB Atlas:
 
 ```env
-CHAVE_DB=sua_string_de_conexao
+CHAVE_DB=sua_string_de_conexao_com_mongodb
 ```
 
 5. Execute o sistema:
