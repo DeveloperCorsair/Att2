@@ -15,16 +15,16 @@ def delete_compra(id):
         print('Não foi possível deletar a compra.')
 
 def create_compra ():
-    valor = float("Qual o valor da compra? ")
+    valor = float(input("Qual o valor da compra? "))
     data_compra = input("Qual a data da compra? ")
     data_entrega = input("Qual o data da entrega? ")
-    frete = float("Qual o valor do frete da compra? ")
+    frete = float(input("Qual o valor do frete da compra? "))
     usuario_id = input("ID do usuário: ")
     produto_id = input("ID do produto: ")
     documento = {
         "valor": valor,
         "data_compra": data_compra,
-        'data_entrega': data_entrega,
+        "data_entrega": data_entrega,
         "frete": frete,
         "usuario_id": ObjectId(usuario_id),
         "produto_id": ObjectId(produto_id)

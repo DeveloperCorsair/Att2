@@ -3,7 +3,10 @@ from colecoes.usuario import (
     create_usuario,
     read_usuario,
     update_usuario,
-    delete_usuario
+    delete_usuario,
+    adicionar_favoritos,
+    listar_favoritos,
+    remover_favoritos
 )
 from colecoes.produto import (
     create_produto,
@@ -169,8 +172,36 @@ while True:
                     print("Opção inválida")
 
     # FAVORITOS
-    elif (key == 5):
-        print('\n olá ')
+    elif (key == '5'):
+        while True:
+            print("\nMenu de favoritos")
+            print("1 - Adicionar favorito")
+            print("2 - Listar favorito")
+            print("3 - Remover favorito")
+            print("V - Voltar")
+
+            sub = input("Escolha a opção desejada: ").upper()
+
+            if (sub == '1'):
+                usuario_id = input("ID do usuário: ")
+                produto_id = input("ID do produto: ")
+                adicionar_favoritos(usuario_id, produto_id)
+
+            elif (sub == '2'):
+                usuario_id = input("ID do usuário: ")
+                listar_favoritos(usuario_id)
+
+            elif (sub == '3'):
+                usuario_id = input("ID do usuário: ")
+                produto_id = input("ID do produto: ")
+                remover_favoritos(usuario_id, produto_id)
+
+            elif (sub == 'V'):
+                break 
+
+            else:
+                print("Opção inválida!")
+
 
     # SAINDO DA APLICAÇÃO
     elif (key == 'S'):
